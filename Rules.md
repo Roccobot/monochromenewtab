@@ -74,15 +74,14 @@ La scheda nuova deve avere il colore giusto dal primo fotogramma.
   a parte; lo stile dentro la pagina è invece consentito, e la scheda lo tiene lì: nessun foglio di
   stile da chiedere prima del primo fotogramma.
 - **Niente transizioni, niente `theme-color`**, `color-scheme` dichiarato, titolo fisso 'New Tab'.
-- **L'icona della scheda** è `extension/icons/blank-tab.svg`: un quadrato bianco (`#ffffff`)
-  arrotondato con otto trattini scuri (`#0f0f0f`) della stessa lunghezza, quattro dritti al centro
-  dei lati e quattro curvi sugli angoli. Griglia 16x16, tratto 2 coi bordi sui pixel interi, bordo
-  bianco di 1 px, trattini dei lati con gli estremi sui pixel (dalla 1.03, scelta di Rocco fra una
-  versione a pixel e questa curvilinea).
-- **Perché il fondo bianco**: Vivaldi disegna un alone bianco intorno ai pixel visibili della
-  favicon; col quadrato bianco l'alone si confonde col bordo dell'icona (collaudo di Rocco).
-  Vivaldi mostra la favicon della pagina (collaudo sulla 1.01). Le icone dell'estensione (16, 32,
-  48 e 128) restano quelle di `scripts/icons.py` e non si usano come favicon.
+- **L'icona della scheda** è `extension/icons/blank-tab.svg`: un quadrato arrotondato grigio
+  (`#b3b3b3`) col contorno pieno più scuro (`#666666`, tratto 1,5), griglia 16x16. È il file di
+  Rocco, entrato così com'è, byte per byte (dalla 1.04): non si ridisegna né si ripulisce, e un
+  cambio si fa col suo file nuovo.
+- **Vivaldi disegna un alone bianco intorno ai pixel visibili della favicon** (collaudo di Rocco
+  sulla 1.02): fino alla 1.03 l'icona aveva il fondo bianco perché l'alone si confondesse col suo
+  bordo. Vivaldi mostra la favicon della pagina (collaudo sulla 1.01). Le icone dell'estensione
+  (16, 32, 48 e 128) restano quelle di `scripts/icons.py` e non si usano come favicon.
 - **Il lampo che resta**: prima che la pagina arrivi, il browser riempie la scheda col suo sfondo.
   Quello non dipende dall'estensione; in Vivaldi si può solo osservarlo (dalla 1.00).
 
