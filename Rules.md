@@ -13,6 +13,7 @@ Un'estensione Manifest V3 che sostituisce la scheda nuova (`chrome_url_overrides
 pagina vuota di un colore solo: quello della barra degli strumenti, scelto da Rocco nelle opzioni,
 uno per il modo chiaro e uno per lo scuro. Nasce il 2026-11-25 su sua richiesta ('modifica'),
 dopo un prospetto di ricerca; il browser principale è **Vivaldi**, e funziona anche in Chrome.
+Dalla `1.10` ha anche un pacchetto per Firefox desktop 142 o successivo, con gli stessi sorgenti.
 
 - **Perché i colori si scelgono a mano**: nessuna API pubblica di Chromium o di Vivaldi dice a
   un'estensione il colore della barra o il tema attivo. Un programma nativo che leggesse il file
@@ -38,6 +39,14 @@ script) non entra nel pacchetto.
 - **Le icone** le disegna `scripts/icons.py` (Pillow) coi due colori predefiniti; si rifanno se
   cambiano i colori.
 - **Niente tag, release né pubblicazione sullo store** senza il via di Rocco.
+- **Firefox**: `python3 scripts/package.py --browser firefox [cartella]` genera
+  `monochromenewtab-firefox-<versione>.zip`, derivando il manifest solo nel pacchetto:
+  `background.scripts`, identificativo `@monochromenewtab.roccobot`, versione minima `142.0`,
+  dichiarazione dati `required: ['none']`, senza `minimum_chrome_version`.
+  Il manifest sorgente resta per Chromium; pagine, script e icone sono condivisi.
+  Le API usano `browser` quando disponibile e `chrome` altrimenti; le opzioni mostrano
+  le istruzioni pertinenti al pacchetto. Il collaudo temporaneo passa da `about:debugging`;
+  per la distribuzione permanente serve la firma Mozilla.
 
 ## 🔢 Versione
 
@@ -90,6 +99,13 @@ La scheda nuova deve avere il colore giusto dal primo fotogramma.
   Quello non dipende dall'estensione; in Vivaldi si può solo osservarlo (dalla 1.00).
 
 ## 🧪 Come si prova
+
+- **Controlli condivisi**: `python3 scripts/package.py --check`,
+  `python3 -m unittest discover -s scripts -p 'test_*.py'` e
+  `node --test scripts/test_extension.cjs`. Verificano pacchetti e manifest, cache della favicon,
+  selezione delle API, copia sincrona dei colori, salvataggio, ripristino e istruzioni.
+  Firefox passa anche da `web-ext lint` sul pacchetto estratto. Queste prove non sostituiscono
+  il collaudo grafico nei browser.
 
 - **Il banco Playwright** (fuori dal repo, da rifare se serve) carica `extension/` in Chromium con
   `--load-extension` e controlla: apertura delle opzioni all'installazione, titolo, colori

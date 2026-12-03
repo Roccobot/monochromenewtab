@@ -4,13 +4,13 @@ A browser extension that turns every new tab into a single flat color: the color
 so the empty page looks like part of the window. You pick one color for light mode and one for
 dark mode, and the new tab follows the mode by itself.
 
-Made for Vivaldi first, and it works in Chrome and other Chromium browsers too. No search box, no
+Made for Vivaldi first, with packages for Chromium browsers and Firefox desktop 142 or later. No search box, no
 shortcuts, no images: just the color. The new tab uses a small grey rounded-square favicon, not
 the extension icon.
 
 ## Install
 
-### From the source (load unpacked)
+### Chromium: from the source (load unpacked)
 
 1. Download this repository (Code, Download ZIP) and unzip it, or clone it.
 2. Open the extensions page: `vivaldi://extensions` in Vivaldi, `chrome://extensions` in Chrome.
@@ -35,9 +35,27 @@ The new tab changes as soon as the extension is installed. If Chrome asks whethe
 change, keep it. Chrome may add a footer with the extension name to the new tab: right-click it
 to hide it.
 
+### Firefox
+
+For a temporary test, build the Firefox ZIP using the command below, then:
+
+1. Open `about:debugging#/runtime/this-firefox`.
+2. Click **Load Temporary Add-on** and select `monochromenewtab-firefox-<version>.zip`.
+3. Keep the new tab change if Firefox asks, then choose your colors in the options page.
+
+Temporary extensions are removed when Firefox restarts. A Mozilla-signed XPI is required for
+permanent installation and can be distributed through
+Firefox Add-ons or directly by the developer. The Firefox package declares that no data is collected.
+The light or dark color follows Firefox's website appearance setting. Screen sampling is only
+shown in browsers that provide the EyeDropper API; the color picker and hex fields always work.
+
+To reopen the options in Firefox, go to `about:addons`, choose **Extensions**, then open the
+three-dot menu for Monochrome New Tab and choose **Preferences** (**Options** on Windows).
+
 ## Choosing the colors
 
-Open the extension options (right-click the extension icon, then Options). For each mode you can:
+Open the extension options (in Chromium, right-click the extension icon, then Options; in
+Firefox, use the path above). For each mode you can:
 
 - use the color picker;
 - type a hex color, like `#0f0f0f`;
@@ -65,8 +83,19 @@ writes `monochromenewtab-<version>.zip` from the `extension` folder. The version
 It also derives the favicon URL from the original SVG bytes, so an updated icon gets a new
 cache key even when the browser keeps the old favicon after an extension update.
 
+For Firefox, use:
+
+```sh
+python3 scripts/package.py --browser firefox
+```
+
+This writes `monochromenewtab-firefox-<version>.zip`. The manifest inside the ZIP uses Firefox
+background scripts and includes its extension ID and no-data declaration. The source manifest
+remains the Chromium manifest, and both packages use the same scripts, pages and icons.
+
 Run the packaging checks with `python3 scripts/package.py --check` and the anti-regression
 tests with `python3 -m unittest discover -s scripts -p 'test_*.py'`.
+Run the shared script tests with `node --test scripts/test_extension.cjs`.
 
 ## License
 

@@ -266,11 +266,13 @@ Un file più specifico vince **dove parla**, e il suo silenzio non è una deroga
 
 ## 🧭 Il nucleo di `monochromenewtab`
 
-- **Che cos'è**: Monochrome New Tab, un'estensione Manifest V3 per Vivaldi e Chrome che rende la
+- **Che cos'è**: Monochrome New Tab, un'estensione Manifest V3 per Vivaldi, Chrome e Firefox che rende la
   scheda nuova un riempimento uniforme, col colore della barra degli strumenti scelto da Rocco per
   il chiaro e per lo scuro (`Rules.md` § '🧭 Che cos'è').
 - **Ramo principale `main`**; l'estensione vive tutta in `extension/`, che si carica decompressa
   e da cui nasce lo ZIP (`Rules.md` § '📦 La cartella dell'estensione e lo ZIP').
+- **Firefox desktop 142+**: pacchetto dedicato con `scripts/package.py --browser firefox`,
+  sorgenti condivisi, manifest derivato solo nello ZIP (`Rules.md` § '📦 La cartella dell'estensione e lo ZIP').
 - **Versione SlimVer**, con la fonte unica in `version_name` del manifest; il campo `version` lo
   ricava `scripts/package.py` (niente zeri iniziali), e non si scrive a mano
   (`Rules.md` § '🔢 Versione').

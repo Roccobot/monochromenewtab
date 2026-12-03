@@ -3,6 +3,7 @@
 // tab sets its color before the first frame, while chrome.storage answers only later.
 // Loaded as a classic script at the top of <head>: a module would be deferred past the first paint.
 // Author: Rocco Casadei, a.k.a. Roccobot
+const ExtensionAPI = globalThis.browser ?? globalThis.chrome;
 const Colors = {
   // Light: a soft neutral; dark: the toolbar of Rocco's 'Roccobot Dark' Vivaldi theme.
   defaults: { light: "#f6f6f6", dark: "#0f0f0f" },
@@ -35,15 +36,15 @@ const Colors = {
   },
 
   async load() {
-    const stored = await chrome.storage.local.get(Colors.key);
+    const stored = await ExtensionAPI.storage.local.get(Colors.key);
     return stored[Colors.key] ?? null;
   },
 
   save(colors) {
     Colors.cache(colors);
     return colors
-      ? chrome.storage.local.set({ [Colors.key]: colors })
-      : chrome.storage.local.remove(Colors.key);
+      ? ExtensionAPI.storage.local.set({ [Colors.key]: colors })
+      : ExtensionAPI.storage.local.remove(Colors.key);
   },
 
   // Paints from the cache at once, then corrects from storage and follows later changes.
@@ -53,7 +54,7 @@ const Colors = {
       Colors.cache(colors);
       Colors.apply(colors);
     });
-    chrome.storage.onChanged.addListener((changes, area) => {
+    ExtensionAPI.storage.onChanged.addListener((changes, area) => {
       if (area === "local" && Colors.key in changes) {
         const colors = changes[Colors.key].newValue ?? null;
         Colors.cache(colors);

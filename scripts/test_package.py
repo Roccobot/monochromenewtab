@@ -3,6 +3,7 @@
 Author: Rocco Casadei, a.k.a. Roccobot
 """
 import pathlib
+import json
 import re
 import shutil
 import subprocess
@@ -56,6 +57,37 @@ class FaviconPackagingTests(unittest.TestCase):
         self.assertEqual(asset, icon.read_bytes())
         self.assertEqual(self.run_package('--check').returncode, 0)
         self.assertEqual(self.packaged_icon()[0], after)
+
+    def test_firefox_package_has_its_manifest_without_changing_chromium(self):
+        source = self.root / 'extension/manifest.json'
+        original = json.loads(source.read_text())
+        result = self.run_package('--browser', 'firefox', str(self.root))
+        self.assertEqual(result.returncode, 0, result.stderr)
+        archive_path = self.root / f"monochromenewtab-firefox-{original['version_name']}.zip"
+        with zipfile.ZipFile(archive_path) as archive:
+            manifest = json.loads(archive.read('manifest.json'))
+            self.assertEqual(manifest['background'], {'scripts': ['background.js']})
+            self.assertNotIn('minimum_chrome_version', manifest)
+            self.assertEqual(manifest['permissions'], ['storage'])
+            self.assertEqual(manifest['browser_specific_settings'], {'gecko': {
+                'id': '@monochromenewtab.roccobot',
+                'strict_min_version': '142.0',
+                'data_collection_permissions': {'required': ['none']},
+            }})
+            self.assertEqual(manifest['version_name'], original['version_name'])
+            for name in ('background.js', 'options.html', 'options.js', 'colors.js',
+                         'newtab.html', 'icons/blank-tab.svg'):
+                self.assertEqual(archive.read(name), (self.root / 'extension' / name).read_bytes())
+        self.assertEqual(json.loads(source.read_text()), original)
+        self.assertEqual(self.run_package('--browser', 'firefox', '--check').returncode, 0)
+        self.packaged_icon()
+        with zipfile.ZipFile(self.root / f"monochromenewtab-{original['version_name']}.zip") as archive:
+            self.assertEqual(json.loads(archive.read('manifest.json')), original)
+
+    def test_invalid_browser_is_rejected_without_writing_a_package(self):
+        result = self.run_package('--browser', 'unknown', str(self.root))
+        self.assertNotEqual(result.returncode, 0)
+        self.assertEqual(list(self.root.glob('*.zip')), [])
 
 
 if __name__ == '__main__':

@@ -4,6 +4,7 @@
 Usage:
     python3 scripts/package.py --check   verify version and favicon cache key
     python3 scripts/package.py [OUTDIR]  sync generated fields, then build the ZIP
+    python3 scripts/package.py --browser firefox [OUTDIR]  build the Firefox ZIP
 
 version_name is the only number written by hand: SlimVer x.xx, the one people read. The manifest
 `version` field is what Chrome and Vivaldi compare for updates, and it rejects leading zeros
@@ -14,6 +15,7 @@ Author: Rocco Casadei, a.k.a. Roccobot
 """
 import json
 import hashlib
+import argparse
 import pathlib
 import re
 import sys
@@ -34,6 +36,11 @@ def derived(version_name):
 
 
 def main(args):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('outdir', nargs='?', default=str(ROOT))
+    parser.add_argument('--browser', choices=('chromium', 'firefox'), default='chromium')
+    parser.add_argument('--check', action='store_true')
+    options = parser.parse_args(args)
     manifest = json.loads(MANIFEST.read_text())
     want = derived(manifest["version_name"])
     # Chromium can keep an old favicon across extension updates at the same URL.
@@ -44,7 +51,7 @@ def main(args):
     updated_html, count = re.subn(pattern, lambda match: match[1] + favicon_href + match[2], html)
     if count != 1:
         sys.exit("newtab.html must declare exactly one favicon")
-    if "--check" in args:
+    if options.check:
         if manifest["version"] != want:
             sys.exit(f"manifest version {manifest['version']} should be {want}")
         if html != updated_html:
@@ -57,12 +64,26 @@ def main(args):
         MANIFEST.write_text(text)
     if html != updated_html:
         NEWTAB.write_text(updated_html)
-    out = pathlib.Path(args[0]) if args else ROOT
-    target = out / f"monochromenewtab-{manifest['version_name']}.zip"
+    manifest['version'] = want
+    if options.browser == 'firefox':
+        manifest.pop('minimum_chrome_version', None)
+        manifest['background'] = {'scripts': ['background.js']}
+        manifest['browser_specific_settings'] = {'gecko': {
+            'id': '@monochromenewtab.roccobot',
+            'strict_min_version': '142.0',
+            'data_collection_permissions': {'required': ['none']},
+        }}
+    out = pathlib.Path(options.outdir)
+    suffix = '-firefox' if options.browser == 'firefox' else ''
+    target = out / f"monochromenewtab{suffix}-{manifest['version_name']}.zip"
     with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED) as archive:
         for path in sorted(EXTENSION.rglob("*")):
             if path.is_file() and path.name != ".DS_Store":
-                archive.write(path, path.relative_to(EXTENSION).as_posix())
+                name = path.relative_to(EXTENSION).as_posix()
+                if name == 'manifest.json' and options.browser == 'firefox':
+                    archive.writestr(name, json.dumps(manifest, indent=2) + '\n')
+                else:
+                    archive.write(path, name)
     print(target)
 
 

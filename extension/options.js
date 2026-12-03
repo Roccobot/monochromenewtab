@@ -7,6 +7,11 @@ const rows = Object.fromEntries(
   MODES.map((mode) => [mode, document.querySelector(`.color-row[data-mode="${mode}"]`)]),
 );
 const status = document.getElementById("status");
+const manifest = ExtensionAPI.runtime.getManifest();
+const browserTarget = manifest.browser_specific_settings?.gecko ? 'firefox' : 'chromium';
+for (const section of document.querySelectorAll('[data-browser]')) {
+  section.hidden = section.dataset.browser !== browserTarget;
+}
 let current = { ...defaults };
 
 function show(colors) {
@@ -62,5 +67,5 @@ document.getElementById("reset").addEventListener("click", async () => {
   status.textContent = "Defaults restored.";
 });
 
-document.getElementById("version").textContent = chrome.runtime.getManifest().version_name;
+document.getElementById("version").textContent = manifest.version_name;
 Colors.load().then(show);
