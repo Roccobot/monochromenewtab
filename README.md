@@ -62,6 +62,11 @@ python3 scripts/package.py
 
 writes `monochromenewtab-<version>.zip` from the `extension` folder. The version people see is
 `version_name` in `extension/manifest.json`; the script derives the `version` field from it.
+It also derives the favicon URL from the original SVG bytes, so an updated icon gets a new
+cache key even when the browser keeps the old favicon after an extension update.
+
+Run the packaging checks with `python3 scripts/package.py --check` and the anti-regression
+tests with `python3 -m unittest discover -s scripts -p 'test_*.py'`.
 
 ## License
 

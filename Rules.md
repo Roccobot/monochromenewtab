@@ -78,6 +78,10 @@ La scheda nuova deve avere il colore giusto dal primo fotogramma.
   (`#b3b3b3`) col contorno pieno più scuro (`#666666`, tratto 1,5), griglia 16x16. È il file di
   Rocco, entrato così com'è, byte per byte (dalla 1.04): non si ridisegna né si ripulisce, e un
   cambio si fa col suo file nuovo.
+- **La cache della favicon**: `scripts/package.py` aggiunge al suo indirizzo una chiave
+  derivata dai byte dello SVG, senza modificarlo. Così un disegno nuovo ha un indirizzo nuovo:
+  Vivaldi può conservare il vecchio disegno anche dopo l'aggiornamento dell'estensione.
+  `--check` verifica anche che la chiave corrisponda al file corrente.
 - **Vivaldi disegna un alone bianco intorno ai pixel visibili della favicon** (collaudo di Rocco
   sulla 1.02): fino alla 1.03 l'icona aveva il fondo bianco perché l'alone si confondesse col suo
   bordo. Vivaldi mostra la favicon della pagina (collaudo sulla 1.01). Le icone dell'estensione
