@@ -1,7 +1,7 @@
 # Rules.md: regole del progetto 'Monochrome New Tab' (`monochromenewtab`)
 
 > **Cos'è questo file.** Il testo completo delle regole di **Monochrome New Tab**, l'estensione
-> che rende la scheda nuova un colore solo. Le regole trasversali vivono nell'hub (repo
+> che rende la scheda nuova una tinta unita o una sfumatura. Le regole trasversali vivono nell'hub (repo
 > `Roccobot/roccobot.github.io`), quelle universali in `rules/Roccobot.md` di `Roccobot/tools`.
 > Vale per **tutti gli agenti**: il nucleo, cioè ogni regola in una riga, vive in `AGENTS.md`, e
 > questo file ne dà il perché. Nessun agente lo carica da sé: si legge per intero prima di
@@ -10,8 +10,9 @@
 ## 🧭 Che cos'è
 
 Un'estensione Manifest V3 che sostituisce la scheda nuova (`chrome_url_overrides.newtab`) con una
-pagina vuota di un colore solo: quello della barra degli strumenti, scelto da Rocco nelle opzioni,
-uno per il modo chiaro e uno per lo scuro. Nasce il 2026-11-25 su sua richiesta ('modifica'),
+pagina vuota con uno sfondo scelto nelle opzioni, uno per il modo chiaro e uno per lo scuro.
+Dalla `1.20` ogni sfondo può essere una tinta unita o una sfumatura a due colori, con angolo
+CSS intero da 0 a 359 gradi. Nasce il 2026-11-25 su richiesta di Rocco ('modifica'),
 dopo un prospetto di ricerca; il browser principale è **Vivaldi**, e funziona anche in Chrome.
 Dalla `1.10` ha anche un pacchetto per Firefox desktop 142 o successivo, con gli stessi sorgenti.
 
@@ -27,6 +28,13 @@ Dalla `1.10` ha anche un pacchetto per Firefox desktop 142 o successivo, con gli
   colore della pagina, e la scheda nuova non deve cambiare il tema.
 - **Niente funzioni oltre al colore** (scelta di Rocco): nessuna gestione delle finestre private,
   nessun contenuto nella pagina.
+- **Sfumature comuni a tutti i browser**: estremi e angolo modificabili, anteprima nelle opzioni.
+  Gli oggetti salvati contengono `type`, `start`, `end`, `angle`; i vecchi valori stringa sono
+  letti come tinte unite senza cambiare aspetto. Passare alla tinta unita conserva secondo colore
+  e angolo. L'angolo ha anteprima durante la digitazione e si salva a fine modifica.
+- **Adattamento al tema**: non è promesso come automatico. Firefox espone parte dei dati dei
+  temi con `theme.getCurrent()`, ma il tema predefinito Nova usa un manifest vuoto e CSS interno.
+  La descrizione parla di colori e sfumature scelti dall'utente, non di corrispondenza garantita.
 
 ## 📦 La cartella dell'estensione e lo ZIP
 
@@ -47,6 +55,8 @@ script) non entra nel pacchetto.
   Le API usano `browser` quando disponibile e `chrome` altrimenti; le opzioni mostrano
   le istruzioni pertinenti al pacchetto. Il collaudo temporaneo passa da `about:debugging`;
   per la distribuzione permanente serve la firma Mozilla.
+  Firefox per Android non supporta `chrome_url_overrides.newtab`: non si dichiara
+  compatibilità Android, nemmeno selezionando la piattaforma nella scheda AMO.
 
 ## 🔢 Versione
 
@@ -72,8 +82,11 @@ nessuna rete, nessun dato raccolto: i colori restano in `chrome.storage.local` s
 
 La scheda nuova deve avere il colore giusto dal primo fotogramma.
 
-- **I colori predefiniti** vivono solo in `Colors.defaults` dentro `extension/colors.js`; le
-  opzioni li leggono da lì per 'Reset to defaults', e `scripts/icons.py` li legge per le icone.
+- **I colori Chromium predefiniti** vivono solo in `Colors.defaults` dentro `extension/colors.js`,
+  da cui `scripts/icons.py` li legge per le icone. I riferimenti Firefox vivono in
+  `Colors.firefoxDefaults`: chiaro `#eae3f7` / `#f3e2de`, scuro `#2f2742` / `#432021`, angolo
+  96 gradi. Sono campioni di Rocco, non i valori grezzi semitrasparenti del CSS Nova.
+  Le opzioni e la nuova scheda usano `Colors.defaultFor()` per il ripristino e il primo disegno.
 - **I colori di Rocco**: `chrome.storage.local` è la fonte, ma è asincrona; per questo `colors.js`
   ne tiene una copia in `localStorage`, che legge in modo sincrono appena caricato, prima del primo
   disegno, e scrive sempre `--light` e `--dark` sulla radice (la copia o i predefiniti). Poi la

@@ -12,27 +12,62 @@
 <body>
 <main>
   <h1>Monochrome New Tab</h1>
-  <p class="lead">Every new tab is a single flat color. Pick the color of your browser toolbar,
-    once for light mode and once for dark mode, and the new tab follows the mode by itself.</p>
+  <p class="lead">Choose a solid color or a two-color gradient for each mode. New tabs follow
+    your preferred light or dark website appearance.</p>
 
   <section aria-labelledby="colors-title">
-    <h2 id="colors-title">Colors</h2>
-    <div class="color-row" data-mode="light">
-      <span class="swatch" aria-hidden="true"></span>
-      <label for="light-hex">Light mode</label>
-      <input type="color" aria-label="Light mode color picker">
-      <input type="text" id="light-hex" spellcheck="false" autocomplete="off" maxlength="7">
-      <button type="button" class="eyedropper" hidden>Pick from screen</button>
-    </div>
-    <div class="color-row" data-mode="dark">
-      <span class="swatch" aria-hidden="true"></span>
-      <label for="dark-hex">Dark mode</label>
-      <input type="color" aria-label="Dark mode color picker">
-      <input type="text" id="dark-hex" spellcheck="false" autocomplete="off" maxlength="7">
-      <button type="button" class="eyedropper" hidden>Pick from screen</button>
-    </div>
-    <p class="hint" id="eyedropper-hint" hidden>'Pick from screen' turns the pointer into an
-      eyedropper: click the empty part of your toolbar to copy its exact color.</p>
+    <h2 id="colors-title">Backgrounds</h2>
+    <fieldset class="color-row" data-mode="light">
+      <legend>Light mode</legend>
+      <label for="light-type">Background</label>
+      <span class="select-control"><select id="light-type"><option value="solid">Solid color</option><option value="gradient">Gradient</option></select></span>
+      <div class="swatch" role="img" aria-label="Light mode background preview"></div>
+      <div class="color-control start-color">
+        <label for="light-hex">Color</label>
+        <input type="color" aria-label="Light mode start color picker">
+        <input type="text" id="light-hex" spellcheck="false" autocomplete="off" maxlength="7">
+        <button type="button" class="eyedropper" aria-label="Pick light mode start color from screen" title="Pick from screen" hidden><span class="eyedropper-icon" aria-hidden="true"></span></button>
+      </div>
+      <div class="gradient-fields" hidden>
+        <div class="color-control end-color">
+          <label for="light-end-hex">End color</label>
+          <input type="color" aria-label="Light mode end color picker">
+          <input type="text" id="light-end-hex" spellcheck="false" autocomplete="off" maxlength="7">
+          <button type="button" class="eyedropper" aria-label="Pick light mode end color from screen" title="Pick from screen" hidden><span class="eyedropper-icon" aria-hidden="true"></span></button>
+        </div>
+        <div class="angle-control">
+          <label for="light-angle">Angle (degrees)</label>
+          <input type="number" id="light-angle" min="0" max="359" step="1" aria-describedby="angle-hint">
+        </div>
+      </div>
+    </fieldset>
+    <fieldset class="color-row" data-mode="dark">
+      <legend>Dark mode</legend>
+      <label for="dark-type">Background</label>
+      <span class="select-control"><select id="dark-type"><option value="solid">Solid color</option><option value="gradient">Gradient</option></select></span>
+      <div class="swatch" role="img" aria-label="Dark mode background preview"></div>
+      <div class="color-control start-color">
+        <label for="dark-hex">Color</label>
+        <input type="color" aria-label="Dark mode start color picker">
+        <input type="text" id="dark-hex" spellcheck="false" autocomplete="off" maxlength="7">
+        <button type="button" class="eyedropper" aria-label="Pick dark mode start color from screen" title="Pick from screen" hidden><span class="eyedropper-icon" aria-hidden="true"></span></button>
+      </div>
+      <div class="gradient-fields" hidden>
+        <div class="color-control end-color">
+          <label for="dark-end-hex">End color</label>
+          <input type="color" aria-label="Dark mode end color picker">
+          <input type="text" id="dark-end-hex" spellcheck="false" autocomplete="off" maxlength="7">
+          <button type="button" class="eyedropper" aria-label="Pick dark mode end color from screen" title="Pick from screen" hidden><span class="eyedropper-icon" aria-hidden="true"></span></button>
+        </div>
+        <div class="angle-control">
+          <label for="dark-angle">Angle (degrees)</label>
+          <input type="number" id="dark-angle" min="0" max="359" step="1" aria-describedby="angle-hint">
+        </div>
+      </div>
+    </fieldset>
+    <p class="hint" id="angle-hint">Gradient direction: 0° up, 90° right, 180° down, 270° left.</p>
+    <p class="hint" id="eyedropper-hint" hidden>Use the eyedropper button to sample a color
+      from your screen. Click the empty part of your toolbar to copy its color.</p>
     <p class="actions">
       <button type="button" id="reset">Reset to defaults</button>
       <span id="status" role="status"></span>
@@ -63,8 +98,8 @@
 
   <section aria-labelledby="firefox-title" data-browser="firefox" hidden>
     <h2 id="firefox-title">Firefox</h2>
-    <p>When Firefox asks whether to keep the new tab change, choose to keep it. Pick your two
-      colors above: new tabs follow your preferred light or dark website appearance.</p>
+    <p>When Firefox asks whether to keep the new tab change, choose to keep it. Choose your
+      backgrounds above: new tabs follow your preferred light or dark website appearance.</p>
     <p>You can change website appearance in Settings, General, Language and Appearance.</p>
   </section>
 

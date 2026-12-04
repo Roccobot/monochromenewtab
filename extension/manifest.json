@@ -1,9 +1,9 @@
 {
   "manifest_version": 3,
   "name": "Monochrome New Tab",
-  "description": "A blank new tab in one flat color, matched to your browser toolbar in light and dark mode.",
-  "version": "1.10",
-  "version_name": "1.10",
+  "description": "A blank new tab with your choice of solid colors or gradients for light and dark mode.",
+  "version": "1.22",
+  "version_name": "1.22",
   "minimum_chrome_version": "136",
   "homepage_url": "https://github.com/Roccobot/monochromenewtab",
   "permissions": ["storage"],

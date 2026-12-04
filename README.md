@@ -1,8 +1,8 @@
 # Monochrome New Tab
 
-A browser extension that turns every new tab into a single flat color: the color of your toolbar,
-so the empty page looks like part of the window. You pick one color for light mode and one for
-dark mode, and the new tab follows the mode by itself.
+A browser extension that gives new tabs a solid color or a two-color gradient of your choice.
+Choose a background for light mode and another for dark mode. New tabs follow your preferred
+website appearance automatically; matching the browser toolbar is a manual choice.
 
 Made for Vivaldi first, with packages for Chromium browsers and Firefox desktop 142 or later. No search box, no
 shortcuts, no images: just the color. The new tab uses a small grey rounded-square favicon, not
@@ -16,7 +16,7 @@ the extension icon.
 2. Open the extensions page: `vivaldi://extensions` in Vivaldi, `chrome://extensions` in Chrome.
 3. Turn on **Developer mode**.
 4. Click **Load unpacked** and choose the `extension` folder.
-5. The options page opens by itself: set your two colors there.
+5. The options page opens by itself: choose your two backgrounds there.
 
 ### The Vivaldi step
 
@@ -52,24 +52,34 @@ shown in browsers that provide the EyeDropper API; the color picker and hex fiel
 To reopen the options in Firefox, go to `about:addons`, choose **Extensions**, then open the
 three-dot menu for Monochrome New Tab and choose **Preferences** (**Options** on Windows).
 
-## Choosing the colors
+## Choosing backgrounds
 
 Open the extension options (in Chromium, right-click the extension icon, then Options; in
 Firefox, use the path above). For each mode you can:
 
-- use the color picker;
+- choose **Solid color** or **Gradient** independently for each mode;
+- use the color pickers for the start and end colors;
 - type a hex color, like `#0f0f0f`;
-- click **Pick from screen** and then the empty part of your toolbar, to copy its exact color
+- click the eyedropper button and then the empty part of your toolbar, to copy its exact color
   (where the browser supports the EyeDropper API);
-- go back to the defaults: `#f6f6f6` for light and `#0f0f0f` for dark.
+- set the gradient angle from 0 to 359 degrees: 0 points up, 90 right, 180 down, 270 left;
+- preview changes immediately; the angle is saved when you finish editing the field;
+- go back to the browser-specific defaults with **Reset to defaults**.
+
+Chromium defaults remain solid: `#f6f6f6` for light and `#0f0f0f` for dark. Firefox defaults
+are gradients sampled by Rocco from his Nova theme: `#eae3f7` to `#f3e2de` in light mode,
+`#2f2742` to `#432021` in dark mode, at 96 degrees. These samples approximate the visible
+colors; they do not reproduce all the transparency and geometry of the browser UI.
+Existing saved colors remain solid after updating. Switching between solid and gradient keeps
+the second color and angle, and settings changes update other open options pages.
 
 Chrome's own toolbar is `#ffffff` in light mode and `#3c3c3c` in dark mode. In Vivaldi the toolbar
 follows your theme, so the eyedropper is the quickest way to match it.
 
 ## Privacy
 
-Monochrome New Tab collects no data. It asks for one permission, `storage`, to keep your two
-colors on your computer, and it has no access to the websites you visit and makes no network
+Monochrome New Tab collects no data. It asks for one permission, `storage`, to keep your
+background settings on your computer, and it has no access to the websites you visit and makes no network
 requests. The full policy is in [PRIVACY.md](PRIVACY.md).
 
 ## Build the store package

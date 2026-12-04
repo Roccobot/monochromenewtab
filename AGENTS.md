@@ -267,8 +267,8 @@ Un file più specifico vince **dove parla**, e il suo silenzio non è una deroga
 ## 🧭 Il nucleo di `monochromenewtab`
 
 - **Che cos'è**: Monochrome New Tab, un'estensione Manifest V3 per Vivaldi, Chrome e Firefox che rende la
-  scheda nuova un riempimento uniforme, col colore della barra degli strumenti scelto da Rocco per
-  il chiaro e per lo scuro (`Rules.md` § '🧭 Che cos'è').
+  scheda nuova una tinta unita o una sfumatura a due colori e angolo configurabile, con sfondi
+  separati per chiaro e scuro (`Rules.md` § '🧭 Che cos'è').
 - **Ramo principale `main`**; l'estensione vive tutta in `extension/`, che si carica decompressa
   e da cui nasce lo ZIP (`Rules.md` § '📦 La cartella dell'estensione e lo ZIP').
 - **Firefox desktop 142+**: pacchetto dedicato con `scripts/package.py --browser firefox`,
@@ -281,8 +281,9 @@ Un file più specifico vince **dove parla**, e il suo silenzio non è una deroga
 - **Il colore va dipinto prima del primo fotogramma**: `colors.js` è l'unico script, classico e
   primo nella `<head>`, lo stile della scheda è nella pagina, la copia sincrona vive in
   `localStorage`, la fonte è `chrome.storage.local` (`Rules.md` § '🎨 Il colore senza lampo').
-- **I colori predefiniti vivono solo in `Colors.defaults` (`extension/colors.js`)**: le opzioni
-  e `scripts/icons.py` li leggono da lì (`Rules.md` § '🎨 Il colore senza lampo').
+- **I predefiniti hanno una sola fonte in `extension/colors.js`**: le opzioni
+  usano `Colors.defaultFor()`; `scripts/icons.py` legge i colori Chromium da `Colors.defaults`,
+  i campioni Firefox vivono in `Colors.firefoxDefaults` (`Rules.md` § '🎨 Il colore senza lampo').
 - **Niente `theme-color`** nella scheda nuova: in Vivaldi cambierebbe l'accento del tema
   (`Rules.md` § '🧭 Che cos'è').
 - **La favicon della scheda** è `icons/blank-tab.svg` (quadrato arrotondato grigio col contorno
