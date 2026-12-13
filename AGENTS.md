@@ -1,12 +1,9 @@
 # AGENTS.md: le regole di `Roccobot/monochromenewtab`
 
 > **Cos'è questo file.** Quello che ogni agente legge all'avvio in questo repo: Codex lo legge
-> da sé, Claude Code lo importa da `CLAUDE.md`. Contiene due blocchi: il
-> **nucleo universale**, copiato da `rules/Core.md` di `Roccobot/tools` e da modificare solo là,
-> e il **nucleo del repo**, cioè le sue regole in una riga col rimando a `Rules.md`, che ne dà il
-> testo completo e il perché.
-> ⚠️ **`Rules.md` non si carica da sé, su nessuna piattaforma**: si legge per intero prima di
-> lavorare su una cosa di cui parla, e le righe qui sotto dicono in quale sezione.
+> da sé, Claude Code lo importa da `CLAUDE.md`. Il blocco fra `core:begin` e `core:end` è il
+> nucleo universale, copiato da `rules/Core.md` di `Roccobot/tools`; sotto c'è la parte di questo
+> repo.
 
 <!-- core:begin (generated from rules/Core.md: edit there, never here) -->
 
@@ -103,29 +100,16 @@ Un file più specifico vince **dove parla**, e il suo silenzio non è una deroga
 
 ## 🧭 Il nucleo di `monochromenewtab`
 
-- **Che cos'è**: Monochrome New Tab, un'estensione Manifest V3 per Vivaldi, Chrome e Firefox che rende la
-  scheda nuova una tinta unita o una sfumatura a due colori e angolo configurabile, con sfondi
-  separati per chiaro e scuro (`Rules.md` § '🧭 Che cos'è').
-- **Ramo principale `main`**; l'estensione vive tutta in `extension/`, che si carica decompressa
-  e da cui nasce lo ZIP (`Rules.md` § '📦 La cartella dell'estensione e lo ZIP').
-- **Firefox desktop 142+**: pacchetto dedicato con `scripts/package.py --browser firefox`,
-  sorgenti condivisi, manifest derivato solo nello ZIP (`Rules.md` § '📦 La cartella dell'estensione e lo ZIP').
-- **Versione SlimVer**, con la fonte unica in `version_name` del manifest; il campo `version` lo
-  ricava `scripts/package.py` (niente zeri iniziali), e non si scrive a mano
+- **Che cos'è**: Monochrome New Tab, l'estensione Manifest V3 per Vivaldi, Chrome e Firefox che
+  colora la scheda nuova; repo `Roccobot/monochromenewtab`, ramo `main`, pacchetto in `extension/`.
+- Prima di lavorare: `memory_context` con `project` = `monochromenewtab`, poi la nota
+  `regole-di-progetto/monochromenewtab/rules.md` di One AI Memory; `Rules.md` di questo repo ne
+  elenca i titoli.
+- **Solo il permesso `storage`**: è la promessa di README, `PRIVACY.md` e store, e un permesso nuovo
+  si chiede al titolare (`Rules.md` § '🔒 Permessi e privacy').
+- **La versione si scrive solo in `version_name`**: `version` lo ricava `scripts/package.py`
   (`Rules.md` § '🔢 Versione').
-- **Solo il permesso `storage`**, nessun accesso ai siti, nessuna rete, nessun dato raccolto: è la
-  promessa dello store e del README (`Rules.md` § '🔒 Permessi e privacy').
-- **Il colore va dipinto prima del primo fotogramma**: `colors.js` è l'unico script, classico e
-  primo nella `<head>`, lo stile della scheda è nella pagina, la copia sincrona vive in
-  `localStorage`, la fonte è `chrome.storage.local` (`Rules.md` § '🎨 Il colore senza lampo').
-- **I predefiniti hanno una sola fonte in `extension/colors.js`**: le opzioni
-  usano `Colors.defaultFor()`; `scripts/icons.py` legge i colori Chromium da `Colors.defaults`,
-  i campioni Firefox vivono in `Colors.firefoxDefaults` (`Rules.md` § '🎨 Il colore senza lampo').
-- **Niente `theme-color`** nella scheda nuova: in Vivaldi cambierebbe l'accento del tema
-  (`Rules.md` § '🧭 Che cos'è').
-- **La favicon della scheda** è `icons/blank-tab.svg` (quadrato arrotondato grigio col contorno
-  scuro, file di Rocco così com'è), non l'icona dell'estensione (`Rules.md` § '🎨 Il colore senza
-  lampo').
-- **UI e README in inglese**, i file di regole in italiano.
-- **Le prove**: il banco Playwright con l'estensione caricata, in chiaro e in scuro, e il collaudo
-  di Rocco in Vivaldi (`Rules.md` § '🧪 Come si prova').
+- **Tag, release e pubblicazione sugli store solo col via del titolare** (`Rules.md` § '📦 La
+  cartella dell'estensione e lo ZIP').
+- **La favicon `extension/icons/blank-tab.svg` è un file del titolare** e non si modifica
+  (`Rules.md` § '🎨 Il colore senza lampo').
