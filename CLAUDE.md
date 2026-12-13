@@ -6,6 +6,6 @@
 > Code carica con la riga qui sopra, e il testo completo nella nota di One AI Memory che
 > `AGENTS.md` indica. Qui resta solo quello che vale per Claude.
 
-- Il protocollo di avvio di Claude (permessi, hook, domande iniziali, brief) vive in `Rules.md`
+- Il protocollo di avvio di Claude (permessi, hook, letture iniziali, brief) vive in `Rules.md`
   del repo `roccobot.github.io`, che è l'hub, § '🚀 Protocollo di avvio'.
 - Questo repo non ha skill proprie: non esiste una cartella `.claude/`.
